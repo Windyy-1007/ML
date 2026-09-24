@@ -1,0 +1,76 @@
+{
+  "source_path": "C:\\Projects\\Assignmetns\\ML\\data\\raw\\viclickbait_2025.csv",
+  "raw_rows": 3414,
+  "raw_columns": [
+    "id",
+    "url",
+    "title",
+    "lead_paragraph",
+    "category",
+    "publish_datetime",
+    "source",
+    "thumbnail_url",
+    "label"
+  ],
+  "normalized_columns": [
+    "record_id",
+    "url",
+    "title",
+    "lead_paragraph",
+    "category",
+    "publish_datetime",
+    "source",
+    "thumbnail_url",
+    "label"
+  ],
+  "expected_normalized_columns": [
+    "category",
+    "label",
+    "lead_paragraph",
+    "publish_datetime",
+    "record_id",
+    "source",
+    "thumbnail_url",
+    "title",
+    "url"
+  ],
+  "missing_expected_columns": [],
+  "extra_columns": [],
+  "missing_by_column": {
+    "record_id": 0,
+    "url": 0,
+    "title": 0,
+    "lead_paragraph": 3,
+    "category": 0,
+    "publish_datetime": 31,
+    "source": 0,
+    "thumbnail_url": 4,
+    "label": 0
+  },
+  "label_values_before_normalization": [
+    "clickbait",
+    "non-clickbait"
+  ],
+  "unknown_label_rows": 0,
+  "missing_title_rows": 0,
+  "duplicate_rows": {
+    "record_id": 0,
+    "url": 0,
+    "title": 1
+  },
+  "rows_removed_before_split": 1,
+  "rows_after_cleaning": 3413,
+  "label_distribution_after_cleaning": {
+    "0": 2348,
+    "1": 1065
+  },
+  "class_ratio_clickbait": 0.3120421916202754,
+  "text_key_unique_after_cleaning": true,
+  "download": {
+    "url": "https://raw.githubusercontent.com/blanatole/ViClickbait-2025/refs/heads/main/clickbait_dataset_vietnamese.csv",
+    "path": "C:\\Projects\\Assignmetns\\ML\\data\\raw\\viclickbait_2025.csv",
+    "downloaded": false,
+    "sha256": "a8c346648666155e97a4c0aecd5a1a01131cc94631d78965b83da3739158182e",
+    "bytes": 1769245
+  }
+}

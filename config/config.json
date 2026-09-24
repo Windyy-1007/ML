@@ -1,0 +1,32 @@
+{
+  "seed": 42,
+  "data": {
+    "url": "https://raw.githubusercontent.com/blanatole/ViClickbait-2025/refs/heads/main/clickbait_dataset_vietnamese.csv",
+    "raw_path": "data/raw/viclickbait_2025.csv",
+    "clean_path": "data/processed/viclickbait_clean.csv",
+    "split_indices_path": "data/processed/split_indices.csv",
+    "quality_report_path": "reports/data_quality_report.json"
+  },
+  "split": {
+    "test_size": 0.2,
+    "validation_size": 0.1
+  },
+  "text": {
+    "columns": ["title"],
+    "include_lead_paragraph": false
+  },
+  "eda": {
+    "top_k": 20,
+    "example_k": 5,
+    "figures_dir": "figures",
+    "summary_path": "reports/eda_summary.json",
+    "observations_path": "reports/eda_observations.md"
+  },
+  "metrics": [
+    "accuracy",
+    "precision",
+    "recall",
+    "f1",
+    "macro_f1"
+  ]
+}

@@ -1,0 +1,504 @@
+{
+  "n_samples": 3413,
+  "class_distribution": {
+    "non-clickbait": 2348,
+    "clickbait": 1065
+  },
+  "class_ratio_clickbait": 0.3120421916202754,
+  "text_length": {
+    "word_count": {
+      "count": 3413.0,
+      "mean": 14.875769118077937,
+      "std": 4.579611210059898,
+      "min": 1.0,
+      "25%": 12.0,
+      "50%": 15.0,
+      "75%": 17.0,
+      "max": 38.0
+    },
+    "char_count": {
+      "count": 3413.0,
+      "mean": 66.64342220920011,
+      "std": 21.168302333666407,
+      "min": 4.0,
+      "25%": 52.0,
+      "50%": 66.0,
+      "75%": 79.0,
+      "max": 186.0
+    }
+  },
+  "word_frequency": [
+    {
+      "word": "báo",
+      "count": 715
+    },
+    {
+      "word": "công",
+      "count": 396
+    },
+    {
+      "word": "của",
+      "count": 374
+    },
+    {
+      "word": "người",
+      "count": 346
+    },
+    {
+      "word": "nam",
+      "count": 342
+    },
+    {
+      "word": "việt",
+      "count": 288
+    },
+    {
+      "word": "ở",
+      "count": 285
+    },
+    {
+      "word": "có",
+      "count": 251
+    },
+    {
+      "word": "không",
+      "count": 242
+    },
+    {
+      "word": "đồng",
+      "count": 241
+    },
+    {
+      "word": "và",
+      "count": 220
+    },
+    {
+      "word": "bị",
+      "count": 216
+    },
+    {
+      "word": "chí",
+      "count": 210
+    },
+    {
+      "word": "xe",
+      "count": 209
+    },
+    {
+      "word": "nhân",
+      "count": 199
+    },
+    {
+      "word": "nhất",
+      "count": 197
+    },
+    {
+      "word": "2025",
+      "count": 196
+    },
+    {
+      "word": "trong",
+      "count": 196
+    },
+    {
+      "word": "với",
+      "count": 189
+    },
+    {
+      "word": "mới",
+      "count": 187
+    }
+  ],
+  "ngram_frequency": {
+    "unigram": [
+      {
+        "ngram": "báo",
+        "count": 715
+      },
+      {
+        "ngram": "công",
+        "count": 396
+      },
+      {
+        "ngram": "của",
+        "count": 374
+      },
+      {
+        "ngram": "người",
+        "count": 346
+      },
+      {
+        "ngram": "nam",
+        "count": 342
+      },
+      {
+        "ngram": "việt",
+        "count": 288
+      },
+      {
+        "ngram": "ở",
+        "count": 285
+      },
+      {
+        "ngram": "có",
+        "count": 251
+      },
+      {
+        "ngram": "không",
+        "count": 242
+      },
+      {
+        "ngram": "đồng",
+        "count": 241
+      },
+      {
+        "ngram": "và",
+        "count": 220
+      },
+      {
+        "ngram": "bị",
+        "count": 216
+      },
+      {
+        "ngram": "chí",
+        "count": 210
+      },
+      {
+        "ngram": "xe",
+        "count": 209
+      },
+      {
+        "ngram": "nhân",
+        "count": 199
+      },
+      {
+        "ngram": "nhất",
+        "count": 197
+      },
+      {
+        "ngram": "2025",
+        "count": 196
+      },
+      {
+        "ngram": "trong",
+        "count": 196
+      },
+      {
+        "ngram": "với",
+        "count": 189
+      },
+      {
+        "ngram": "mới",
+        "count": 187
+      }
+    ],
+    "bigram": [
+      {
+        "ngram": "việt nam",
+        "count": 222
+      },
+      {
+        "ngram": "tạp chí",
+        "count": 149
+      },
+      {
+        "ngram": "tp hcm",
+        "count": 126
+      },
+      {
+        "ngram": "hà nội",
+        "count": 119
+      },
+      {
+        "ngram": "thế giới",
+        "count": 87
+      },
+      {
+        "ngram": "chuyên trang",
+        "count": 74
+      },
+      {
+        "ngram": "tri thức",
+        "count": 71
+      },
+      {
+        "ngram": "triệu đồng",
+        "count": 71
+      },
+      {
+        "ngram": "nhân dân",
+        "count": 70
+      },
+      {
+        "ngram": "công an",
+        "count": 69
+      },
+      {
+        "ngram": "tấn công",
+        "count": 59
+      },
+      {
+        "ngram": "tỷ đồng",
+        "count": 58
+      },
+      {
+        "ngram": "pháp luật",
+        "count": 57
+      },
+      {
+        "ngram": "đà nẵng",
+        "count": 55
+      },
+      {
+        "ngram": "hôm nay",
+        "count": 53
+      },
+      {
+        "ngram": "du lịch",
+        "count": 52
+      },
+      {
+        "ngram": "lớp 10",
+        "count": 52
+      },
+      {
+        "ngram": "world cup",
+        "count": 49
+      },
+      {
+        "ngram": "bất ngờ",
+        "count": 48
+      },
+      {
+        "ngram": "23 6",
+        "count": 47
+      }
+    ]
+  },
+  "source_distribution": {
+    "Báo Mới": 731,
+    "VnExpress": 608,
+    "Thanh Niên": 575,
+    "24h": 564,
+    "VietNamNet": 356,
+    "SaoStar": 286,
+    "Tuổi Trẻ": 241,
+    "Kênh14": 52
+  },
+  "category_distribution": {
+    "Other": 1116,
+    "Thể thao": 325,
+    "Quốc tế": 241,
+    "Giải trí & Showbiz": 238,
+    "Sức khỏe & Đời sống": 228,
+    "Công nghệ & Khoa học": 220,
+    "Kinh doanh & Kinh tế": 204,
+    "Tin tức tổng hợp": 197,
+    "Chính trị & An ninh": 173,
+    "Giáo dục & Học đường": 160,
+    "Xe & Vận tải": 137,
+    "Du lịch & Ẩm thực": 109,
+    "Văn hóa & Nghệ thuật": 65
+  },
+  "clickbait_ratio_by_source": {
+    "Kênh14": {
+      "count": 52,
+      "ratio": 0.7692307692307693
+    },
+    "SaoStar": {
+      "count": 286,
+      "ratio": 0.6503496503496503
+    },
+    "24h": {
+      "count": 564,
+      "ratio": 0.4397163120567376
+    },
+    "VietNamNet": {
+      "count": 356,
+      "ratio": 0.31741573033707865
+    },
+    "Thanh Niên": {
+      "count": 575,
+      "ratio": 0.2991304347826087
+    },
+    "Tuổi Trẻ": {
+      "count": 241,
+      "ratio": 0.29045643153526973
+    },
+    "Báo Mới": {
+      "count": 731,
+      "ratio": 0.2024623803009576
+    },
+    "VnExpress": {
+      "count": 608,
+      "ratio": 0.14473684210526316
+    }
+  },
+  "clickbait_ratio_by_category": {
+    "Giải trí & Showbiz": {
+      "count": 238,
+      "ratio": 0.7058823529411765
+    },
+    "Sức khỏe & Đời sống": {
+      "count": 228,
+      "ratio": 0.5701754385964912
+    },
+    "Du lịch & Ẩm thực": {
+      "count": 109,
+      "ratio": 0.43119266055045874
+    },
+    "Xe & Vận tải": {
+      "count": 137,
+      "ratio": 0.36496350364963503
+    },
+    "Công nghệ & Khoa học": {
+      "count": 220,
+      "ratio": 0.35454545454545455
+    },
+    "Kinh doanh & Kinh tế": {
+      "count": 204,
+      "ratio": 0.3137254901960784
+    },
+    "Other": {
+      "count": 1116,
+      "ratio": 0.26881720430107525
+    },
+    "Thể thao": {
+      "count": 325,
+      "ratio": 0.25846153846153846
+    },
+    "Quốc tế": {
+      "count": 241,
+      "ratio": 0.24896265560165975
+    },
+    "Giáo dục & Học đường": {
+      "count": 160,
+      "ratio": 0.23125
+    },
+    "Chính trị & An ninh": {
+      "count": 173,
+      "ratio": 0.1676300578034682
+    },
+    "Văn hóa & Nghệ thuật": {
+      "count": 65,
+      "ratio": 0.15384615384615385
+    },
+    "Tin tức tổng hợp": {
+      "count": 197,
+      "ratio": 0.04060913705583756
+    }
+  },
+  "time_distribution_by_month": {
+    "2021-11": 1,
+    "2022-03": 2,
+    "2022-06": 2,
+    "2022-11": 2,
+    "2022-12": 1,
+    "2023-03": 1,
+    "2023-04": 1,
+    "2023-12": 1,
+    "2024-01": 4,
+    "2024-02": 3,
+    "2024-03": 1,
+    "2024-06": 4,
+    "2024-07": 1,
+    "2024-08": 3,
+    "2024-09": 1,
+    "2024-10": 3,
+    "2024-11": 4,
+    "2024-12": 7,
+    "2025-01": 6,
+    "2025-02": 5,
+    "2025-03": 12,
+    "2025-04": 16,
+    "2025-05": 59,
+    "2025-06": 2098
+  },
+  "missing_by_column": {
+    "dataset_index": 0,
+    "record_id": 0,
+    "url": 0,
+    "title": 0,
+    "lead_paragraph": 0,
+    "category": 0,
+    "publish_datetime": 1175,
+    "source": 0,
+    "thumbnail_url": 0,
+    "label": 0,
+    "text_key": 0,
+    "url_key": 0,
+    "label_name": 0,
+    "word_count": 0,
+    "char_count": 0
+  },
+  "duplicate_rows": {
+    "record_id": 0,
+    "title": 0
+  },
+  "examples": {
+    "clickbait": [
+      {
+        "record_id": "article_0060",
+        "title": "Yêu nhau lắm",
+        "source": "Tuổi Trẻ",
+        "category": "Other"
+      },
+      {
+        "record_id": "article_0061",
+        "title": "Nhà giàu cũng khóc",
+        "source": "Tuổi Trẻ",
+        "category": "Other"
+      },
+      {
+        "record_id": "article_0069",
+        "title": "Nhiều bệnh viện phía Nam ngừng chụp PET/CT: Cái 'áo cơ chế' làm khổ người bệnh",
+        "source": "Tuổi Trẻ",
+        "category": "Other"
+      },
+      {
+        "record_id": "article_0150",
+        "title": "Midu lần đầu tiết lộ bí mật liên quan đến chồng thiếu gia",
+        "source": "SaoStar",
+        "category": "Giải trí & Showbiz"
+      },
+      {
+        "record_id": "article_0151",
+        "title": "Diệp Lâm Anh gặp sự cố sức khoẻ",
+        "source": "SaoStar",
+        "category": "Giải trí & Showbiz"
+      }
+    ],
+    "non_clickbait": [
+      {
+        "record_id": "article_0001",
+        "title": "Sân bay Vinh đóng cửa 6 tháng để nâng cấp",
+        "source": "VnExpress",
+        "category": "Tin tức tổng hợp"
+      },
+      {
+        "record_id": "article_0002",
+        "title": "5 người thoát nạn khi ôtô bị lũ cuốn",
+        "source": "VnExpress",
+        "category": "Tin tức tổng hợp"
+      },
+      {
+        "record_id": "article_0004",
+        "title": "Quy hoạch 9 khu chức năng phía đông TP HCM",
+        "source": "VnExpress",
+        "category": "Tin tức tổng hợp"
+      },
+      {
+        "record_id": "article_0006",
+        "title": "Tổng Bí thư trao quyết định thành lập Cơ quan Ủy ban Trung ương MTTQ Việt Nam",
+        "source": "VnExpress",
+        "category": "Tin tức tổng hợp"
+      },
+      {
+        "record_id": "article_0010",
+        "title": "Quốc hội bước vào tuần làm việc cuối cùng của kỳ họp dài kỷ lục",
+        "source": "VnExpress",
+        "category": "Tin tức tổng hợp"
+      }
+    ]
+  }
+}

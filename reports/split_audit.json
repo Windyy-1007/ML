@@ -1,0 +1,21 @@
+{
+  "id_overlap": {
+    "train__validation": [],
+    "train__test": [],
+    "validation__test": []
+  },
+  "text_key_overlap": {
+    "train__validation": [],
+    "train__test": [],
+    "validation__test": []
+  },
+  "leakage_free": true,
+  "seed": 42,
+  "requested_test_size": 0.2,
+  "requested_validation_size": 0.1,
+  "counts": {
+    "test": 683,
+    "train": 2389,
+    "validation": 341
+  }
+}

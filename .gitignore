@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Local data and generated artifacts
+data/raw/*
+data/processed/*
+features/*
+figures/*
+reports/*
+
+# Keep directory placeholders
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!features/.gitkeep
+!figures/.gitkeep
+!reports/.gitkeep
+!figures/*.png
+!reports/*.json
+!reports/*.md
+
+# Local/editor files
+.env
+.vscode/
+.idea/
+Thumbs.db
