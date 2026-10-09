@@ -1,14 +1,26 @@
-"""Task #5 - traditional features: BoW, TF-IDF unigram, TF-IDF word n-gram, TF-IDF char n-gram.
+"""
+TRADITIONAL FEATURE EXTRACTION
 
-The vectorizer is fitted on TRAIN only, then applied to val/test (no leakage).
-Saved under features/traditional/<preprocess preset>/:
-    <name>.h5                  train/val/test sparse matrices + labels + ids
-    <name>_vectorizer.joblib   fitted vectorizer (vocabulary, idf)
-    <name>_config.json         settings used + vocabulary size + shapes
+Purpose:
+    Convert preprocessed Vietnamese news headlines into numerical
+    feature vectors for Machine Learning-based Clickbait Detection.
 
-Run:
-    python -m modules.features                    # preset "lower", all 4 feature sets
-    python -m modules.features --preset segmented
+Main Tasks:
+    1. Load the fixed Train / Validation / Test datasets.
+    2. Apply one of the 7 predefined preprocessing configurations.
+    3. Extract traditional text features using 4 methods:
+       - Bag of Words (BoW)
+       - TF-IDF Unigram
+       - TF-IDF Word N-gram
+       - TF-IDF Character N-gram
+    4. Fit the vectorizer on Train only and transform Validation
+       and Test using the same vocabulary to prevent data leakage.
+    5. Save feature matrices (.h5), fitted vectorizers (.joblib),
+       and configuration metadata (.json).
+
+Experimental Objective:
+    Compare different combinations of Preprocessing × Feature
+    Extraction × ML Model to identify the best-performing approach.
 """
 
 from __future__ import annotations
@@ -26,7 +38,7 @@ from modules.config import ROOT
 from modules.preprocess import get_config, load_split_frames, preprocess_splits
 
 
-# Each feature set is configurable: ngram_range, min_df, max_df, max_features.
+#Each feature set is configurable: ngram_range, min_df, max_df, max_features.
 FEATURE_SETS = {
     "bow":              {"type": "count", "analyzer": "word",    "ngram_range": (1, 1), "min_df": 1, "max_df": 1.0, "max_features": None},
     "tfidf_unigram":    {"type": "tfidf", "analyzer": "word",    "ngram_range": (1, 1), "min_df": 1, "max_df": 1.0, "max_features": None},
@@ -39,8 +51,8 @@ def build_vectorizer(settings: dict):
     params = {key: value for key, value in settings.items() if key != "type"}
     params["ngram_range"] = tuple(params["ngram_range"])
     if params["analyzer"] == "word":
-        params["token_pattern"] = r"(?u)\b\w+\b"  # keep 1-letter Vietnamese words such as "ở"
-    # lowercase=False: lowercasing is decided by the preprocessing preset, not here.
+        params["token_pattern"] = r"(?u)\b\w+\b"  
+
     if settings["type"] == "count":
         return CountVectorizer(lowercase=False, **params)
     return TfidfVectorizer(lowercase=False, sublinear_tf=True, **params)
@@ -59,7 +71,6 @@ def save_h5(path: Path, matrices: dict, labels: dict, ids: dict) -> None:
 
 
 def load_h5(path: str | Path) -> dict:
-    """Return {split: (X, y)} - ready for sklearn models."""
     out = {}
     with h5py.File(path, "r") as f:
         for split, g in f.items():
