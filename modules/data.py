@@ -12,6 +12,12 @@ from typing import Any
 
 import pandas as pd
 
+from modules.preprocess import has_source_suffix, strip_source_suffix
+
+AGGREGATOR_SOURCES = {"Báo Mới"}  # re-posts other outlets' articles; keep the original outlet's copy
+# VietNamNet writes dates as "Chủ Nhật, 22/06/2025 - 12:23" (local time, no timezone).
+_VN_DATETIME = re.compile(r"(\d{1,2})/(\d{1,2})/(\d{4})(?:\s*-\s*(\d{1,2}):(\d{2}))?")
+
 
 RAW_COLUMNS = {
     "id",
@@ -118,6 +124,32 @@ def normalize_text(value: Any) -> str:
     return re.sub(r"\s+", " ", str(value)).strip().casefold()
 
 
+def title_key(value: Any) -> str:
+    """Duplicate key: the headline without the publisher suffix, whitespace/case normalized."""
+    if pd.isna(value):
+        return ""
+    return normalize_text(strip_source_suffix(re.sub(r"\s+", " ", str(value)).strip()))
+
+
+def parse_publish_datetime(values: pd.Series) -> pd.Series:
+    """Parse the mixed date formats of the dataset to UTC.
+
+    The column mixes ISO strings ('...T07:12:00.000Z', '...T10:00:46+07:00'), which need
+    format="mixed" (the default parser drops ~1,050 of them), and Vietnamese strings
+    ('Chủ Nhật, 22/06/2025 - 12:23'), which are read as Asia/Ho_Chi_Minh local time.
+    """
+    if pd.api.types.is_datetime64_any_dtype(values):
+        return pd.to_datetime(values, utc=True)
+    parsed = pd.to_datetime(values, errors="coerce", utc=True, format="mixed")
+    for index in parsed.index[parsed.isna() & values.notna()]:
+        match = _VN_DATETIME.search(str(values[index]))
+        if match:
+            day, month, year, hour, minute = match.groups()
+            local = pd.Timestamp(int(year), int(month), int(day), int(hour or 0), int(minute or 0))
+            parsed[index] = local.tz_localize("Asia/Ho_Chi_Minh").tz_convert("UTC")
+    return parsed
+
+
 def _missing_counts(df: pd.DataFrame) -> dict[str, int]:
     return {
         column: int(df[column].isna().sum() + df[column].map(lambda value: isinstance(value, str) and not value.strip()).sum())
@@ -152,32 +184,58 @@ def read_and_audit(path: str | Path) -> tuple[pd.DataFrame, dict[str, Any]]:
         if column in df.columns:
             df[column] = df[column].fillna("").astype(str).map(lambda value: re.sub(r"\s+", " ", value).strip())
     df["label"] = df["label"].map(normalize_label).astype("Int64")
-    df["publish_datetime"] = pd.to_datetime(df.get("publish_datetime"), errors="coerce", utc=True)
-    df["text_key"] = df["title"].map(normalize_text)
+    raw_dates = df["publish_datetime"] if "publish_datetime" in df else pd.Series(pd.NA, index=df.index)
+    df["publish_datetime"] = parse_publish_datetime(raw_dates)
+    report["publish_datetime_unparsed"] = int((df["publish_datetime"].isna() & raw_dates.notna()).sum())
+    # text_key ignores the publisher suffix, so a Báo Mới re-post and the original article collide.
+    df["text_key"] = df["title"].map(title_key)
     df["url_key"] = df.get("url", pd.Series(index=df.index, dtype="object")).map(normalize_text)
 
     unknown_label_rows = int(df["label"].isna().sum())
     missing_title_rows = int(df["title"].eq("").sum())
     duplicate_id_rows = int(df["record_id"].duplicated(keep="first").sum())
     duplicate_url_rows = int((df["url_key"].ne("") & df["url_key"].duplicated(keep="first")).sum())
-    duplicate_text_rows = int((df["text_key"].ne("") & df["text_key"].duplicated(keep="first")).sum())
+    exact_title = df["title"].map(normalize_text)
+    duplicate_text_rows = int((exact_title.ne("") & exact_title.duplicated(keep="first")).sum())
     report["unknown_label_rows"] = unknown_label_rows
     report["missing_title_rows"] = missing_title_rows
     report["duplicate_rows"] = {
         "record_id": duplicate_id_rows,
         "url": duplicate_url_rows,
-        "title": duplicate_text_rows,
+        "title_exact": duplicate_text_rows,
     }
 
     invalid = df["label"].isna() | df["record_id"].eq("") | df["title"].eq("")
     duplicate = df["record_id"].duplicated(keep="first")
     if "url_key" in df:
         duplicate = duplicate | (df["url_key"].ne("") & df["url_key"].duplicated(keep="first"))
-    duplicate = duplicate | (df["text_key"].ne("") & df["text_key"].duplicated(keep="first"))
-    report["rows_removed_before_split"] = int((invalid | duplicate).sum())
-    report["rows_after_cleaning"] = int((~(invalid | duplicate)).sum())
 
-    clean = df.loc[~(invalid | duplicate)].copy()
+    # Same headline (after removing the publisher suffix) appearing more than once:
+    #  - labels agree    -> keep one copy, preferring the original outlet over the aggregator;
+    #  - labels disagree -> drop every copy (annotation conflict, no reliable ground truth).
+    has_text = df["text_key"].ne("") & df["label"].notna()
+    labels_per_key = df.loc[has_text].groupby("text_key")["label"].nunique()
+    conflict_keys = set(labels_per_key.index[labels_per_key > 1])
+    label_conflict = df["text_key"].isin(conflict_keys)
+    is_aggregator = df["source"].isin(AGGREGATOR_SOURCES) if "source" in df else pd.Series(False, index=df.index)
+    preferred_order = df.assign(_aggregator=is_aggregator).sort_values("_aggregator", kind="stable").index
+    duplicate_text = df.loc[preferred_order, "text_key"].duplicated(keep="first").reindex(df.index) & has_text
+    duplicate = duplicate | (duplicate_text & ~label_conflict)
+
+    report["duplicate_rows"]["title_ignoring_source_suffix"] = int(duplicate_text.sum())
+    report["label_conflict_groups"] = len(conflict_keys)
+    report["label_conflict_rows_removed"] = int(label_conflict.sum())
+    report["label_conflict_examples"] = (
+        df.loc[label_conflict, ["text_key", "record_id", "source", "label", "title"]].sort_values(["text_key", "record_id"])
+          .drop(columns="text_key")
+          .assign(label=lambda d: d["label"].astype(int)).head(14).to_dict("records")
+    )
+    report["titles_with_source_suffix"] = int(df["title"].map(has_source_suffix).sum())
+    removed = invalid | duplicate | label_conflict
+    report["rows_removed_before_split"] = int(removed.sum())
+    report["rows_after_cleaning"] = int((~removed).sum())
+
+    clean = df.loc[~removed].copy()
     clean["label"] = clean["label"].astype(int)
     clean["label_name"] = clean["label"].map({0: "non-clickbait", 1: "clickbait"})
     clean = clean.reset_index(drop=True)

@@ -14,8 +14,8 @@
   "requested_test_size": 0.2,
   "requested_validation_size": 0.1,
   "counts": {
-    "test": 683,
-    "train": 2389,
-    "validation": 341
+    "test": 674,
+    "train": 2357,
+    "validation": 337
   }
 }

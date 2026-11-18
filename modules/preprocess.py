@@ -7,13 +7,15 @@ extraction and Machine Learning-based Clickbait Detection.
 
 Main Tasks:
     1. Normalize Unicode (NFC) and remove invisible characters.
-    2. Clean redundant whitespace.
+    2. Clean redundant whitespace and strip the publisher suffix that the
+       aggregator Báo Mới appends to titles (" - Báo Tiền Phong", ...).
     3. Perform Vietnamese word segmentation using PyVi (optional).
     4. Convert text to lowercase (optional).
     5. Remove punctuation (optional).
     6. Remove stopwords while preserving potentially useful
        clickbait indicators such as question words (optional).
-    7. Provide 7 preprocessing configurations for ablation studies.
+    7. Provide 8 preprocessing configurations for ablation studies
+       (7 original presets + lower_keep_suffix to measure the suffix shortcut).
     8. Load and preprocess Train / Validation / Test datasets
        consistently using the same configuration.
 
@@ -43,9 +45,39 @@ theo tại đang nhưng mà nên hay hoặc sau trên ở bởi qua cùng đều
 tuy_nhiên trong_khi bởi_vì vì_vậy do_đó ngoài_ra
 """.split())
 
+# PUBLISHER SUFFIX
+# Báo Mới (an aggregator) re-posts articles and appends the original publisher, sometimes in two
+# segments: "... - Chuyên trang An Ninh Thế Giới - Báo Công an Nhân dân". 716/731 Báo Mới titles carry it.
+# Titles with a suffix are 20% clickbait vs 34.5% without, so a model could learn
+# "contains 'Báo ...' => non-clickbait" instead of how the headline is written (a shortcut).
+# Only segments that name a publisher are removed; content after " - " is kept
+# ("Man City 3-1 Al Ain: ...", "năm học 2025 - 2026").
+_TAIL = re.compile(r"\s+[-–—|]\s+([^-–—|]+?)\s*$")
+_PUBLISHER_PREFIX = re.compile(r"(?:báo|tạp\s+chí|thời\s+báo|chuyên\s+trang|đài\s+phát\s+thanh|đài\s+truyền\s+hình)\b")
+_PUBLISHER_EXACT = {"bnews", "viettimes", "theleader", "công an tp.hcm", "giác ngộ", "đại biểu nhân dân"}
+
+
+def strip_source_suffix(text: str) -> str:
+    """Remove trailing ' - <publisher>' segments, repeatedly (handles 2-level suffixes)."""
+    while True:
+        match = _TAIL.search(text)
+        if not match:
+            return text
+        segment = match.group(1).strip().casefold()
+        if not (_PUBLISHER_PREFIX.match(segment) or segment in _PUBLISHER_EXACT):
+            return text
+        text = text[:match.start()].rstrip()
+
+
+def has_source_suffix(text) -> bool:
+    text = "" if not isinstance(text, str) else text
+    return strip_source_suffix(text) != text
+
+
 #PREPROCESSING CONFIGURATION
 @dataclass(frozen=True)
 class PreprocessConfig:
+    strip_source_suffix: bool = True
     lowercase: bool = True
     remove_punctuation: bool = False
     remove_stopwords: bool = False
@@ -56,7 +88,10 @@ class PreprocessConfig:
 
 
 # One configuration per row of the ablation table in the report. (1-6 to BoW, TF-IDF, 7 to phobert )
+# Every preset strips the publisher suffix. "lower_keep_suffix" is the one exception, kept only to
+# measure how much the suffix shortcut inflates the score (compare it with "lower").
 PRESETS = {
+    "lower_keep_suffix":        PreprocessConfig(strip_source_suffix=False),
     "raw":                      PreprocessConfig(lowercase=False),
     "lower":                    PreprocessConfig(),
     "lower_nopunct":            PreprocessConfig(remove_punctuation=True),
@@ -84,6 +119,8 @@ def preprocess_text(text, config: PreprocessConfig) -> str:
     text = unicodedata.normalize("NFC", text)
     text = re.sub("[\u200b-\u200f\u2060\ufeff]", "", text)
     text = re.sub(r"\s+", " ", text).strip()
+    if config.strip_source_suffix:
+        text = strip_source_suffix(text)
 
     if config.word_segmentation and text:
         from pyvi import ViTokenizer
@@ -123,7 +160,9 @@ if __name__ == "__main__":
     train = load_split_frames()["train"]
     # Pick titles with punctuation and stopwords so that the presets actually differ.
     has_punct = train["title"].str.contains(r"[?!:,]", regex=True, na=False)
-    examples = pd.concat([train[has_punct & (train["label"] == 1)].head(2), train[~has_punct].head(1)])
+    has_suffix = train["title"].map(has_source_suffix)
+    examples = pd.concat([train[has_punct & (train["label"] == 1)].head(2), train[~has_punct].head(1),
+                          train[has_suffix].head(1)])
     titles = examples["title"].tolist() or train["title"].head(3).tolist()
     for name, config in PRESETS.items():
         print(f"\n[{name}] {config.to_dict()}")

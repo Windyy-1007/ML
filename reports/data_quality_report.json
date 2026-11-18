@@ -1,5 +1,5 @@
 {
-  "source_path": "C:\\Projects\\Assignmetns\\ML\\data\\raw\\viclickbait_2025.csv",
+  "source_path": "/Users/katrinahua/Documents/ML/data/raw/viclickbait_2025.csv",
   "raw_rows": 3414,
   "raw_columns": [
     "id",
@@ -51,26 +51,110 @@
     "clickbait",
     "non-clickbait"
   ],
+  "publish_datetime_unparsed": 0,
   "unknown_label_rows": 0,
   "missing_title_rows": 0,
   "duplicate_rows": {
     "record_id": 0,
     "url": 0,
-    "title": 1
+    "title_exact": 1,
+    "title_ignoring_source_suffix": 39
   },
-  "rows_removed_before_split": 1,
-  "rows_after_cleaning": 3413,
+  "label_conflict_groups": 7,
+  "label_conflict_rows_removed": 14,
+  "label_conflict_examples": [
+    {
+      "record_id": "article_0939",
+      "source": "VietNamNet",
+      "label": 0,
+      "title": "Bayern Munich tung chiêu, quyết vượt Barca ký Nico Williams"
+    },
+    {
+      "record_id": "article_1955",
+      "source": "Báo Mới",
+      "label": 1,
+      "title": "Bayern Munich tung chiêu, quyết vượt Barca ký Nico Williams - Báo VietnamNet"
+    },
+    {
+      "record_id": "article_2887",
+      "source": "VietNamNet",
+      "label": 1,
+      "title": "Lái xe đi nghỉ mát, cả gia đình được buổi 'xông hơi' vì điều hòa ô tô giở chứng"
+    },
+    {
+      "record_id": "article_3276",
+      "source": "Báo Mới",
+      "label": 0,
+      "title": "Lái xe đi nghỉ mát, cả gia đình được buổi 'xông hơi' vì điều hòa ô tô giở chứng - Báo VietnamNet"
+    },
+    {
+      "record_id": "article_0229",
+      "source": "Báo Mới",
+      "label": 1,
+      "title": "Man City 'đánh tennis', đoạt vé sớm vào vòng 1/8 FIFA Club World Cup - Báo VietnamNet"
+    },
+    {
+      "record_id": "article_0941",
+      "source": "VietNamNet",
+      "label": 0,
+      "title": "Man City 'đánh tennis', đoạt vé sớm vào vòng 1/8 FIFA Club World Cup"
+    },
+    {
+      "record_id": "article_2334",
+      "source": "VietNamNet",
+      "label": 0,
+      "title": "Một bệnh viện cầu cứu khi bị hacker đe dọa tung dữ liệu bệnh nhân lên mạng"
+    },
+    {
+      "record_id": "article_2737",
+      "source": "Báo Mới",
+      "label": 1,
+      "title": "Một bệnh viện cầu cứu khi bị hacker đe dọa tung dữ liệu bệnh nhân lên mạng - Báo VietnamNet"
+    },
+    {
+      "record_id": "article_0225",
+      "source": "Báo Mới",
+      "label": 1,
+      "title": "Tình thế đảo ngược với tiền vệ Tuấn Anh - Tạp chí SaoStar"
+    },
+    {
+      "record_id": "article_1539",
+      "source": "SaoStar",
+      "label": 0,
+      "title": "Tình thế đảo ngược với tiền vệ Tuấn Anh"
+    },
+    {
+      "record_id": "article_0147",
+      "source": "SaoStar",
+      "label": 1,
+      "title": "Tình trạng của chồng Khánh Thi sau chấn thương ngoài ý muốn"
+    },
+    {
+      "record_id": "article_2201",
+      "source": "Báo Mới",
+      "label": 0,
+      "title": "Tình trạng của chồng Khánh Thi sau chấn thương ngoài ý muốn - Tạp chí SaoStar"
+    },
+    {
+      "record_id": "article_0240",
+      "source": "Báo Mới",
+      "label": 1,
+      "title": "Xuân Trường mừng cho Tuấn Anh - Tạp chí SaoStar"
+    },
+    {
+      "record_id": "article_1538",
+      "source": "SaoStar",
+      "label": 0,
+      "title": "Xuân Trường mừng cho Tuấn Anh"
+    }
+  ],
+  "titles_with_source_suffix": 716,
+  "rows_removed_before_split": 46,
+  "rows_after_cleaning": 3368,
   "label_distribution_after_cleaning": {
-    "0": 2348,
-    "1": 1065
+    "0": 2321,
+    "1": 1047
   },
-  "class_ratio_clickbait": 0.3120421916202754,
-  "text_key_unique_after_cleaning": true,
-  "download": {
-    "url": "https://raw.githubusercontent.com/blanatole/ViClickbait-2025/refs/heads/main/clickbait_dataset_vietnamese.csv",
-    "path": "C:\\Projects\\Assignmetns\\ML\\data\\raw\\viclickbait_2025.csv",
-    "downloaded": false,
-    "sha256": "a8c346648666155e97a4c0aecd5a1a01131cc94631d78965b83da3739158182e",
-    "bytes": 1769245
-  }
+  "class_ratio_clickbait": 0.3108669833729216,
+  "text_key_unique_after_cleaning": true
 }

@@ -1,99 +1,126 @@
 {
-  "n_samples": 3413,
+  "n_samples": 3368,
+  "text_note": "Text statistics use titles with the publisher suffix removed (modules.preprocess.strip_source_suffix).",
   "class_distribution": {
-    "non-clickbait": 2348,
-    "clickbait": 1065
+    "non-clickbait": 2321,
+    "clickbait": 1047
   },
-  "class_ratio_clickbait": 0.3120421916202754,
+  "class_ratio_clickbait": 0.3108669833729216,
   "text_length": {
     "word_count": {
-      "count": 3413.0,
-      "mean": 14.875769118077937,
-      "std": 4.579611210059898,
+      "count": 3368.0,
+      "mean": 13.921912114014251,
+      "std": 3.934738740921273,
       "min": 1.0,
-      "25%": 12.0,
-      "50%": 15.0,
-      "75%": 17.0,
-      "max": 38.0
+      "25%": 11.0,
+      "50%": 14.0,
+      "75%": 16.0,
+      "max": 35.0
     },
     "char_count": {
-      "count": 3413.0,
-      "mean": 66.64342220920011,
-      "std": 21.168302333666407,
+      "count": 3368.0,
+      "mean": 61.71377672209026,
+      "std": 17.600153230899497,
       "min": 4.0,
-      "25%": 52.0,
-      "50%": 66.0,
-      "75%": 79.0,
-      "max": 186.0
+      "25%": 50.0,
+      "50%": 62.0,
+      "75%": 73.0,
+      "max": 170.0
+    }
+  },
+  "text_length_by_label": {
+    "word_count": {
+      "clickbait": {
+        "count": 1047.0,
+        "mean": 14.098376313276027,
+        "std": 4.481837922782608,
+        "min": 1.0,
+        "25%": 11.0,
+        "50%": 14.0,
+        "75%": 17.0,
+        "max": 31.0
+      },
+      "non-clickbait": {
+        "count": 2321.0,
+        "mean": 13.842309349418354,
+        "std": 3.6595579404866556,
+        "min": 4.0,
+        "25%": 11.0,
+        "50%": 14.0,
+        "75%": 16.0,
+        "max": 35.0
+      }
+    },
+    "char_count": {
+      "clickbait": {
+        "count": 1047.0,
+        "mean": 62.35243553008596,
+        "std": 20.109617175708134,
+        "min": 4.0,
+        "25%": 49.0,
+        "50%": 62.0,
+        "75%": 76.0,
+        "max": 135.0
+      },
+      "non-clickbait": {
+        "count": 2321.0,
+        "mean": 61.425678586816026,
+        "std": 16.339098305273996,
+        "min": 16.0,
+        "25%": 50.0,
+        "50%": 61.0,
+        "75%": 72.0,
+        "max": 170.0
+      }
     }
   },
   "word_frequency": [
     {
-      "word": "báo",
-      "count": 715
+      "word": "của",
+      "count": 369
     },
     {
       "word": "công",
-      "count": 396
-    },
-    {
-      "word": "của",
-      "count": 374
+      "count": 334
     },
     {
       "word": "người",
-      "count": 346
+      "count": 314
     },
     {
       "word": "nam",
-      "count": 342
-    },
-    {
-      "word": "việt",
       "count": 288
     },
     {
       "word": "ở",
-      "count": 285
+      "count": 284
     },
     {
       "word": "có",
-      "count": 251
+      "count": 248
     },
     {
       "word": "không",
       "count": 242
     },
     {
-      "word": "đồng",
-      "count": 241
+      "word": "việt",
+      "count": 237
     },
     {
-      "word": "và",
-      "count": 220
+      "word": "đồng",
+      "count": 236
     },
     {
       "word": "bị",
-      "count": 216
+      "count": 214
     },
     {
-      "word": "chí",
-      "count": 210
-    },
-    {
-      "word": "xe",
+      "word": "và",
       "count": 209
     },
     {
-      "word": "nhân",
-      "count": 199
-    },
-    {
-      "word": "nhất",
-      "count": 197
-    },
-    {
-      "word": "2025",
+      "word": "xe",
       "count": 196
     },
     {
@@ -101,82 +128,87 @@
       "count": 196
     },
     {
-      "word": "với",
-      "count": 189
+      "word": "nhất",
+      "count": 196
     },
     {
-      "word": "mới",
-      "count": 187
+      "word": "2025",
+      "count": 194
+    },
+    {
+      "word": "với",
+      "count": 181
+    },
+    {
+      "word": "tại",
+      "count": 180
+    },
+    {
+      "word": "khi",
+      "count": 176
+    },
+    {
+      "word": "giá",
+      "count": 175
+    },
+    {
+      "word": "6",
+      "count": 172
     }
   ],
+  "top_word_before_suffix_removal": {
+    "word": "báo",
+    "count": 683,
+    "count_after_removal": 167
+  },
   "ngram_frequency": {
     "unigram": [
       {
-        "ngram": "báo",
-        "count": 715
+        "ngram": "của",
+        "count": 369
       },
       {
         "ngram": "công",
-        "count": 396
-      },
-      {
-        "ngram": "của",
-        "count": 374
+        "count": 334
       },
       {
         "ngram": "người",
-        "count": 346
+        "count": 314
       },
       {
         "ngram": "nam",
-        "count": 342
-      },
-      {
-        "ngram": "việt",
         "count": 288
       },
       {
         "ngram": "ở",
-        "count": 285
+        "count": 284
       },
       {
         "ngram": "có",
-        "count": 251
+        "count": 248
       },
       {
         "ngram": "không",
         "count": 242
       },
       {
-        "ngram": "đồng",
-        "count": 241
+        "ngram": "việt",
+        "count": 237
       },
       {
-        "ngram": "và",
-        "count": 220
+        "ngram": "đồng",
+        "count": 236
       },
       {
         "ngram": "bị",
-        "count": 216
+        "count": 214
       },
       {
-        "ngram": "chí",
-        "count": 210
-      },
-      {
-        "ngram": "xe",
+        "ngram": "và",
         "count": 209
       },
       {
-        "ngram": "nhân",
-        "count": 199
-      },
-      {
-        "ngram": "nhất",
-        "count": 197
-      },
-      {
-        "ngram": "2025",
+        "ngram": "xe",
         "count": 196
       },
       {
@@ -184,41 +216,49 @@
         "count": 196
       },
       {
-        "ngram": "với",
-        "count": 189
+        "ngram": "nhất",
+        "count": 196
       },
       {
-        "ngram": "mới",
-        "count": 187
+        "ngram": "2025",
+        "count": 194
+      },
+      {
+        "ngram": "với",
+        "count": 181
+      },
+      {
+        "ngram": "tại",
+        "count": 180
+      },
+      {
+        "ngram": "khi",
+        "count": 176
+      },
+      {
+        "ngram": "giá",
+        "count": 175
+      },
+      {
+        "ngram": "6",
+        "count": 172
       }
     ],
     "bigram": [
       {
         "ngram": "việt nam",
-        "count": 222
-      },
-      {
-        "ngram": "tạp chí",
-        "count": 149
-      },
-      {
-        "ngram": "tp hcm",
-        "count": 126
+        "count": 171
       },
       {
         "ngram": "hà nội",
-        "count": 119
+        "count": 94
+      },
+      {
+        "ngram": "tp hcm",
+        "count": 85
       },
       {
         "ngram": "thế giới",
-        "count": 87
-      },
-      {
-        "ngram": "chuyên trang",
-        "count": 74
-      },
-      {
-        "ngram": "tri thức",
         "count": 71
       },
       {
@@ -226,77 +266,89 @@
         "count": 71
       },
       {
-        "ngram": "nhân dân",
-        "count": 70
-      },
-      {
-        "ngram": "công an",
-        "count": 69
-      },
-      {
-        "ngram": "tấn công",
-        "count": 59
-      },
-      {
         "ngram": "tỷ đồng",
         "count": 58
       },
       {
-        "ngram": "pháp luật",
-        "count": 57
-      },
-      {
-        "ngram": "đà nẵng",
-        "count": 55
+        "ngram": "tấn công",
+        "count": 58
       },
       {
         "ngram": "hôm nay",
         "count": 53
       },
       {
-        "ngram": "du lịch",
-        "count": 52
-      },
-      {
         "ngram": "lớp 10",
         "count": 52
       },
       {
-        "ngram": "world cup",
-        "count": 49
+        "ngram": "du lịch",
+        "count": 51
+      },
+      {
+        "ngram": "đà nẵng",
+        "count": 50
       },
       {
         "ngram": "bất ngờ",
-        "count": 48
+        "count": 47
+      },
+      {
+        "ngram": "world cup",
+        "count": 47
+      },
+      {
+        "ngram": "bóng đá",
+        "count": 47
       },
       {
         "ngram": "23 6",
-        "count": 47
+        "count": 46
+      },
+      {
+        "ngram": "chủ tịch",
+        "count": 44
+      },
+      {
+        "ngram": "tốt nghiệp",
+        "count": 43
+      },
+      {
+        "ngram": "v league",
+        "count": 41
+      },
+      {
+        "ngram": "6 2025",
+        "count": 41
+      },
+      {
+        "ngram": "ra mắt",
+        "count": 41
       }
     ]
   },
   "source_distribution": {
-    "Báo Mới": 731,
+    "Báo Mới": 693,
     "VnExpress": 608,
     "Thanh Niên": 575,
     "24h": 564,
-    "VietNamNet": 356,
-    "SaoStar": 286,
+    "VietNamNet": 352,
+    "SaoStar": 283,
     "Tuổi Trẻ": 241,
     "Kênh14": 52
   },
   "category_distribution": {
-    "Other": 1116,
-    "Thể thao": 325,
-    "Quốc tế": 241,
-    "Giải trí & Showbiz": 238,
-    "Sức khỏe & Đời sống": 228,
-    "Công nghệ & Khoa học": 220,
-    "Kinh doanh & Kinh tế": 204,
-    "Tin tức tổng hợp": 197,
-    "Chính trị & An ninh": 173,
-    "Giáo dục & Học đường": 160,
-    "Xe & Vận tải": 137,
+    "Other": 1103,
+    "Thể thao": 314,
+    "Quốc tế": 239,
+    "Giải trí & Showbiz": 233,
+    "Sức khỏe & Đời sống": 227,
+    "Công nghệ & Khoa học": 217,
+    "Kinh doanh & Kinh tế": 203,
+    "Tin tức tổng hợp": 193,
+    "Chính trị & An ninh": 172,
+    "Giáo dục & Học đường": 159,
+    "Xe & Vận tải": 134,
     "Du lịch & Ẩm thực": 109,
     "Văn hóa & Nghệ thuật": 65
   },
@@ -306,16 +358,16 @@
       "ratio": 0.7692307692307693
     },
     "SaoStar": {
-      "count": 286,
-      "ratio": 0.6503496503496503
+      "count": 283,
+      "ratio": 0.6537102473498233
     },
     "24h": {
       "count": 564,
       "ratio": 0.4397163120567376
     },
     "VietNamNet": {
-      "count": 356,
-      "ratio": 0.31741573033707865
+      "count": 352,
+      "ratio": 0.3181818181818182
     },
     "Thanh Niên": {
       "count": 575,
@@ -326,8 +378,8 @@
       "ratio": 0.29045643153526973
     },
     "Báo Mới": {
-      "count": 731,
-      "ratio": 0.2024623803009576
+      "count": 693,
+      "ratio": 0.19047619047619047
     },
     "VnExpress": {
       "count": 608,
@@ -336,56 +388,56 @@
   },
   "clickbait_ratio_by_category": {
     "Giải trí & Showbiz": {
-      "count": 238,
-      "ratio": 0.7058823529411765
+      "count": 233,
+      "ratio": 0.703862660944206
     },
     "Sức khỏe & Đời sống": {
-      "count": 228,
-      "ratio": 0.5701754385964912
+      "count": 227,
+      "ratio": 0.5726872246696035
     },
     "Du lịch & Ẩm thực": {
       "count": 109,
       "ratio": 0.43119266055045874
     },
     "Xe & Vận tải": {
-      "count": 137,
-      "ratio": 0.36496350364963503
+      "count": 134,
+      "ratio": 0.3582089552238806
     },
     "Công nghệ & Khoa học": {
-      "count": 220,
-      "ratio": 0.35454545454545455
+      "count": 217,
+      "ratio": 0.35023041474654376
     },
     "Kinh doanh & Kinh tế": {
-      "count": 204,
-      "ratio": 0.3137254901960784
+      "count": 203,
+      "ratio": 0.31527093596059114
     },
     "Other": {
-      "count": 1116,
-      "ratio": 0.26881720430107525
+      "count": 1103,
+      "ratio": 0.2665457842248413
     },
     "Thể thao": {
-      "count": 325,
-      "ratio": 0.25846153846153846
+      "count": 314,
+      "ratio": 0.25477707006369427
     },
     "Quốc tế": {
-      "count": 241,
-      "ratio": 0.24896265560165975
+      "count": 239,
+      "ratio": 0.2510460251046025
     },
     "Giáo dục & Học đường": {
-      "count": 160,
-      "ratio": 0.23125
+      "count": 159,
+      "ratio": 0.23270440251572327
     },
     "Chính trị & An ninh": {
-      "count": 173,
-      "ratio": 0.1676300578034682
+      "count": 172,
+      "ratio": 0.1686046511627907
     },
     "Văn hóa & Nghệ thuật": {
       "count": 65,
       "ratio": 0.15384615384615385
     },
     "Tin tức tổng hợp": {
-      "count": 197,
-      "ratio": 0.04060913705583756
+      "count": 193,
+      "ratio": 0.04145077720207254
     }
   },
   "time_distribution_by_month": {
@@ -395,7 +447,7 @@
     "2022-11": 2,
     "2022-12": 1,
     "2023-03": 1,
-    "2023-04": 1,
+    "2023-04": 2,
     "2023-12": 1,
     "2024-01": 4,
     "2024-02": 3,
@@ -410,9 +462,452 @@
     "2025-01": 6,
     "2025-02": 5,
     "2025-03": 12,
-    "2025-04": 16,
-    "2025-05": 59,
-    "2025-06": 2098
+    "2025-04": 23,
+    "2025-05": 96,
+    "2025-06": 3152
+  },
+  "date_range": {
+    "min": "2021-11-19 00:30:00+00:00",
+    "max": "2025-06-23 15:00:00+00:00",
+    "n_dated": 3337,
+    "n_missing": 31
+  },
+  "cues_by_label": [
+    {
+      "cue": "Dấu ?",
+      "clickbait": 0.20630372492836677,
+      "non-clickbait": 0.034467901766479965,
+      "ratio": 5.985386819484241,
+      "clickbait_ratio_when_present": 0.7297297297297297,
+      "n_present": 296
+    },
+    {
+      "cue": "Dấu !",
+      "clickbait": 0.018147086914995225,
+      "non-clickbait": 0.003015941404566997,
+      "ratio": 6.017055532814846,
+      "clickbait_ratio_when_present": 0.7307692307692307,
+      "n_present": 26
+    },
+    {
+      "cue": "Ngoặc kép / ngoặc đơn",
+      "clickbait": 0.3247373447946514,
+      "non-clickbait": 0.11632916846186989,
+      "ratio": 2.791538434327355,
+      "clickbait_ratio_when_present": 0.5573770491803278,
+      "n_present": 610
+    },
+    {
+      "cue": "Dấu hai chấm",
+      "clickbait": 0.16427889207258833,
+      "non-clickbait": 0.16544592847910383,
+      "ratio": 0.9929461158866603,
+      "clickbait_ratio_when_present": 0.30935251798561153,
+      "n_present": 556
+    },
+    {
+      "cue": "Dấu ba chấm",
+      "clickbait": 0.009551098376313277,
+      "non-clickbait": 0.002154243860404998,
+      "ratio": 4.433619866284623,
+      "clickbait_ratio_when_present": 0.6666666666666666,
+      "n_present": 15
+    },
+    {
+      "cue": "Có chữ số",
+      "clickbait": 0.31709646609360076,
+      "non-clickbait": 0.4058595433003016,
+      "ratio": 0.7812960698548274,
+      "clickbait_ratio_when_present": 0.260596546310832,
+      "n_present": 1274
+    },
+    {
+      "cue": "Bắt đầu bằng số",
+      "clickbait": 0.0725883476599809,
+      "non-clickbait": 0.02843601895734597,
+      "ratio": 2.5526902260426616,
+      "clickbait_ratio_when_present": 0.5352112676056338,
+      "n_present": 142
+    },
+    {
+      "cue": "Từ để hỏi (gì, ai, nào, vì sao…)",
+      "clickbait": 0.13944603629417382,
+      "non-clickbait": 0.026281775096940973,
+      "ratio": 5.305807380963564,
+      "clickbait_ratio_when_present": 0.7053140096618358,
+      "n_present": 207
+    },
+    {
+      "cue": "Từ chỉ định (này, đây, đó)",
+      "clickbait": 0.03629417382999045,
+      "non-clickbait": 0.004739336492890996,
+      "ratio": 7.658070678127984,
+      "clickbait_ratio_when_present": 0.7755102040816326,
+      "n_present": 49
+    },
+    {
+      "cue": "Từ gây tò mò (danh sách tự chọn)",
+      "clickbait": 0.0936007640878701,
+      "non-clickbait": 0.008186126669538992,
+      "ratio": 11.434072286734027,
+      "clickbait_ratio_when_present": 0.8376068376068376,
+      "n_present": 117
+    }
+  ],
+  "top_content_words_by_label": {
+    "clickbait": [
+      {
+        "word": "người",
+        "count": 141
+      },
+      {
+        "word": "không",
+        "count": 108
+      },
+      {
+        "word": "khi",
+        "count": 88
+      },
+      {
+        "word": "xe",
+        "count": 70
+      },
+      {
+        "word": "nam",
+        "count": 69
+      },
+      {
+        "word": "thế",
+        "count": 67
+      },
+      {
+        "word": "làm",
+        "count": 65
+      },
+      {
+        "word": "con",
+        "count": 65
+      },
+      {
+        "word": "nhất",
+        "count": 65
+      },
+      {
+        "word": "việt",
+        "count": 63
+      },
+      {
+        "word": "vì",
+        "count": 62
+      },
+      {
+        "word": "bất",
+        "count": 61
+      },
+      {
+        "word": "công",
+        "count": 61
+      },
+      {
+        "word": "gây",
+        "count": 58
+      },
+      {
+        "word": "nhà",
+        "count": 57
+      }
+    ],
+    "non-clickbait": [
+      {
+        "word": "công",
+        "count": 273
+      },
+      {
+        "word": "nam",
+        "count": 219
+      },
+      {
+        "word": "đồng",
+        "count": 179
+      },
+      {
+        "word": "việt",
+        "count": 174
+      },
+      {
+        "word": "người",
+        "count": 173
+      },
+      {
+        "word": "không",
+        "count": 134
+      },
+      {
+        "word": "báo",
+        "count": 134
+      },
+      {
+        "word": "mới",
+        "count": 133
+      },
+      {
+        "word": "bộ",
+        "count": 131
+      },
+      {
+        "word": "nhất",
+        "count": 131
+      },
+      {
+        "word": "iran",
+        "count": 127
+      },
+      {
+        "word": "giá",
+        "count": 127
+      },
+      {
+        "word": "xe",
+        "count": 126
+      },
+      {
+        "word": "thi",
+        "count": 120
+      },
+      {
+        "word": "mỹ",
+        "count": 119
+      }
+    ]
+  },
+  "distinctive_words_log_odds": [
+    {
+      "word": "sốc",
+      "log_odds": 2.6901,
+      "count_clickbait": 13,
+      "count_non_clickbait": 1
+    },
+    {
+      "word": "cãi",
+      "log_odds": 2.5359,
+      "count_clickbait": 11,
+      "count_non_clickbait": 1
+    },
+    {
+      "word": "ngờ",
+      "log_odds": 2.459,
+      "count_clickbait": 49,
+      "count_non_clickbait": 8
+    },
+    {
+      "word": "chê",
+      "log_odds": 2.3536,
+      "count_clickbait": 9,
+      "count_non_clickbait": 1
+    },
+    {
+      "word": "hot",
+      "log_odds": 2.3536,
+      "count_clickbait": 9,
+      "count_non_clickbait": 1
+    },
+    {
+      "word": "ngồi",
+      "log_odds": 2.2105,
+      "count_clickbait": 12,
+      "count_non_clickbait": 2
+    },
+    {
+      "word": "này",
+      "log_odds": 2.1995,
+      "count_clickbait": 29,
+      "count_non_clickbait": 6
+    },
+    {
+      "word": "chú",
+      "log_odds": 2.1305,
+      "count_clickbait": 11,
+      "count_non_clickbait": 2
+    },
+    {
+      "word": "hôn",
+      "log_odds": 2.1305,
+      "count_clickbait": 19,
+      "count_non_clickbait": 4
+    },
+    {
+      "word": "kg",
+      "log_odds": 2.1305,
+      "count_clickbait": 11,
+      "count_non_clickbait": 2
+    },
+    {
+      "word": "thầm",
+      "log_odds": 2.1305,
+      "count_clickbait": 11,
+      "count_non_clickbait": 2
+    },
+    {
+      "word": "ẩn",
+      "log_odds": 2.1305,
+      "count_clickbait": 15,
+      "count_non_clickbait": 3
+    },
+    {
+      "word": "sốt",
+      "log_odds": 2.0659,
+      "count_clickbait": 14,
+      "count_non_clickbait": 3
+    },
+    {
+      "word": "giàu",
+      "log_odds": 2.0251,
+      "count_clickbait": 17,
+      "count_non_clickbait": 4
+    },
+    {
+      "word": "quen",
+      "log_odds": 1.9969,
+      "count_clickbait": 13,
+      "count_non_clickbait": 3
+    },
+    {
+      "word": "xếp",
+      "log_odds": -2.8112,
+      "count_clickbait": 0,
+      "count_non_clickbait": 34
+    },
+    {
+      "word": "vận",
+      "log_odds": -2.7216,
+      "count_clickbait": 0,
+      "count_non_clickbait": 31
+    },
+    {
+      "word": "phó",
+      "log_odds": -2.657,
+      "count_clickbait": 0,
+      "count_non_clickbait": 29
+    },
+    {
+      "word": "vinh",
+      "log_odds": -2.5517,
+      "count_clickbait": 0,
+      "count_non_clickbait": 26
+    },
+    {
+      "word": "án",
+      "log_odds": -2.5267,
+      "count_clickbait": 2,
+      "count_non_clickbait": 78
+    },
+    {
+      "word": "tổ",
+      "log_odds": -2.3693,
+      "count_clickbait": 1,
+      "count_non_clickbait": 44
+    },
+    {
+      "word": "tướng",
+      "log_odds": -2.3693,
+      "count_clickbait": 1,
+      "count_non_clickbait": 44
+    },
+    {
+      "word": "xét",
+      "log_odds": -2.3004,
+      "count_clickbait": 0,
+      "count_non_clickbait": 20
+    },
+    {
+      "word": "phường",
+      "log_odds": -2.2516,
+      "count_clickbait": 0,
+      "count_non_clickbait": 19
+    },
+    {
+      "word": "hoạch",
+      "log_odds": -2.2516,
+      "count_clickbait": 0,
+      "count_non_clickbait": 19
+    },
+    {
+      "word": "a",
+      "log_odds": -2.2003,
+      "count_clickbait": 0,
+      "count_non_clickbait": 18
+    },
+    {
+      "word": "ủy",
+      "log_odds": -2.1462,
+      "count_clickbait": 0,
+      "count_non_clickbait": 17
+    },
+    {
+      "word": "đâm",
+      "log_odds": -2.0284,
+      "count_clickbait": 0,
+      "count_non_clickbait": 15
+    },
+    {
+      "word": "ubnd",
+      "log_odds": -2.0284,
+      "count_clickbait": 0,
+      "count_non_clickbait": 15
+    },
+    {
+      "word": "dây",
+      "log_odds": -2.0284,
+      "count_clickbait": 0,
+      "count_non_clickbait": 15
+    }
+  ],
+  "source_suffix": {
+    "n_titles_with_suffix": 678,
+    "share_by_source": {
+      "Báo Mới": {
+        "count": 693,
+        "share": 0.9783549783549783
+      },
+      "24h": {
+        "count": 564,
+        "share": 0.0
+      },
+      "Kênh14": {
+        "count": 52,
+        "share": 0.0
+      },
+      "SaoStar": {
+        "count": 283,
+        "share": 0.0
+      },
+      "Thanh Niên": {
+        "count": 575,
+        "share": 0.0
+      },
+      "Tuổi Trẻ": {
+        "count": 241,
+        "share": 0.0
+      },
+      "VietNamNet": {
+        "count": 352,
+        "share": 0.0
+      },
+      "VnExpress": {
+        "count": 608,
+        "share": 0.0
+      }
+    },
+    "clickbait_ratio": {
+      "without_suffix": {
+        "count": 2690,
+        "ratio": 0.34014869888475835
+      },
+      "with_suffix": {
+        "count": 678,
+        "ratio": 0.19469026548672566
+      }
+    }
   },
   "missing_by_column": {
     "dataset_index": 0,
@@ -421,13 +916,14 @@
     "title": 0,
     "lead_paragraph": 0,
     "category": 0,
-    "publish_datetime": 1175,
+    "publish_datetime": 31,
     "source": 0,
     "thumbnail_url": 0,
     "label": 0,
     "text_key": 0,
     "url_key": 0,
     "label_name": 0,
+    "has_source_suffix": 0,
     "word_count": 0,
     "char_count": 0
   },

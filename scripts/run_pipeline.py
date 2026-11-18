@@ -52,6 +52,7 @@ def main() -> None:
             config["eda"]["observations_path"],
             top_k=int(config["eda"]["top_k"]),
             example_k=int(config["eda"]["example_k"]),
+            quality=quality,
         )
 
     print(json.dumps({
