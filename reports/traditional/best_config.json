@@ -1,0 +1,43 @@
+{
+  "selection": "highest validation macro-F1; test used once afterwards",
+  "search": "grid",
+  "overall_best_model": "linear_svm",
+  "per_model": {
+    "linear_svm": {
+      "preset": "segmented_nopunct_nostop",
+      "feature": "tfidf_unigram",
+      "params": {
+        "C": 0.3,
+        "class_weight": "balanced"
+      },
+      "val_macro_f1": 0.776687387586381,
+      "vectorizer": "features/traditional/segmented_nopunct_nostop/tfidf_unigram_vectorizer.joblib"
+    },
+    "logistic_regression": {
+      "preset": "segmented_nopunct_nostop",
+      "feature": "tfidf_unigram",
+      "params": {
+        "C": 3.0,
+        "class_weight": "balanced"
+      },
+      "val_macro_f1": 0.7750521485189821,
+      "vectorizer": "features/traditional/segmented_nopunct_nostop/tfidf_unigram_vectorizer.joblib"
+    },
+    "naive_bayes": {
+      "preset": "lower",
+      "feature": "bow",
+      "params": {
+        "alpha": 0.1
+      },
+      "val_macro_f1": 0.7582700421940929,
+      "vectorizer": "features/traditional/lower/bow_vectorizer.joblib"
+    },
+    "majority": {
+      "preset": "lower_keep_suffix",
+      "feature": "bow",
+      "params": {},
+      "val_macro_f1": 0.4077328646748682,
+      "vectorizer": "features/traditional/lower_keep_suffix/bow_vectorizer.joblib"
+    }
+  }
+}
